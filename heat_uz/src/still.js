@@ -1,0 +1,2 @@
+const{chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('file://'+__dirname+'/scene.html');await p.evaluate(()=>ready);const o=process.argv[2];for(const t of process.argv.slice(3)){const s=Date.now();fs.writeFileSync(`${o}/s_${t}.jpg`,Buffer.from(await p.evaluate(t=>render(t),+t),'base64'));console.log(t,Date.now()-s)}await b.close()})()

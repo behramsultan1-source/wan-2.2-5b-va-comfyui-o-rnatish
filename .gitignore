@@ -1,0 +1,13 @@
+# maxfiy fayllar
+.env
+.env.*
+*.pem
+*.key
+# o'rnatilgan paketlar va vaqtinchalik fayllar
+node_modules/
+venv/
+.venv/
+__pycache__/
+work/
+frames/
+.DS_Store
